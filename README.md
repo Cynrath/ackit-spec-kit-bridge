@@ -74,7 +74,7 @@ ackit-speckit --help
 Pinned install:
 
 ```powershell
-npm install --global @cynrath/ackit-spec-kit-bridge@0.1.2
+npm install --global @cynrath/ackit-spec-kit-bridge@0.1.3
 ```
 
 POSIX shells work identically (`ackit-speckit doctor`, etc.).
@@ -82,8 +82,8 @@ POSIX shells work identically (`ackit-speckit doctor`, etc.).
 ## Prerequisites
 
 - Node.js >= 22, pnpm 11
-- ACKit CLI (`npm install -g @cynrath/agent-context-kit@latest`, tested 0.5.5, min 0.5.0)
-- Spec Kit `specify` CLI (tested 1.4.2, min 1.0.0; Python 3.11+ via `uv tool install specify-cli`)
+- ACKit CLI (`npm install -g @cynrath/agent-context-kit@latest`, tested 0.6.1, min 0.5.0)
+- Spec Kit `specify` CLI (tested 1.5.1, min 1.0.0; Python 3.11+ via `uv tool install specify-cli`)
 - Git, PowerShell 7+ on Windows
 
 `ackit-speckit doctor` checks every prerequisite with stable check IDs and reports `ok`/`fail` per check.
@@ -309,10 +309,10 @@ Gate failures exit 1 and fail the pipeline. See [`docs/guides/ci.md`](docs/guide
 
 | Component | Supported / tested |
 |---|---|
-| Node | >= 22 (22/24 in CI; 26.13.1 locally) |
+| Node | >= 22 (22/24 in CI; 26.15.1 locally) |
 | pnpm | 11.22.0 |
-| ACKit | >= 0.5.0 (tested 0.5.5) |
-| Spec Kit (`specify`) | >= 1.0.0 (tested 1.4.2) |
+| ACKit | >= 0.5.0 (tested 0.6.1) |
+| Spec Kit (`specify`) | >= 1.0.0 (tested 1.5.1) |
 | Windows | supported (PowerShell 7+) |
 | Linux (Ubuntu) | supported (CI) |
 | macOS | best-effort (no macOS CI claim) |

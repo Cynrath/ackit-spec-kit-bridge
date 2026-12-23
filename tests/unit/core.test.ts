@@ -113,7 +113,7 @@ describe("gate", () => {
       blockingSecurity: false,
       profileChecksComplete: true,
     });
-    expect(g.pass).toBe(true);
+    expect(g.passed).toBe(true);
   });
   it("fails when stale", () => {
     const g = evaluateGate({
@@ -126,7 +126,7 @@ describe("gate", () => {
       blockingSecurity: false,
       profileChecksComplete: true,
     });
-    expect(g.pass).toBe(false);
+    expect(g.passed).toBe(false);
     expect(g.reasonCodes).toContain("VERDICT_STALE");
   });
   it("fails when not verified", () => {
@@ -140,7 +140,7 @@ describe("gate", () => {
         hasMapping: true,
         blockingSecurity: false,
         profileChecksComplete: true,
-      }).pass,
+      }).passed,
     ).toBe(false);
   });
   it("fails with CHECKS_INCOMPLETE on weaker profile", () => {
@@ -154,7 +154,7 @@ describe("gate", () => {
       blockingSecurity: false,
       profileChecksComplete: false,
     });
-    expect(g.pass).toBe(false);
+    expect(g.passed).toBe(false);
     expect(g.reasonCodes).toContain("CHECKS_INCOMPLETE");
   });
 });

@@ -5,6 +5,37 @@ This project follows Semantic Versioning.
 
 ## [Unreleased]
 
+## [0.1.3] - 2026-12-23
+
+Compatible maintenance update; public schema IDs, supported minima and the
+state-bound lifecycle/completion gates remain unchanged.
+
+### Changed
+
+- Current compatibility metadata and documentation cover ACKit 0.6.1 and Spec
+  Kit 1.5.1; CI follows latest upstream CLIs rather than pinning those snapshots.
+- Package, CLI and native extension/workflow versions are coupled to 0.1.3.
+- The internal gate result field was renamed for ACKit 0.6 compatibility; the
+  `ackit.speckit.gate.v1` wire field name is unchanged (computed key).
+- ACKit policy suppresses advisory-confidence ACKIT005 entropy findings for
+  pnpm lockfile integrity hashes and one archived release URL (public
+  digests, not credentials). The obsolete ACKIT003 gate-language suppression
+  was removed.
+- Release-demo transcripts are excluded from ACKit scan/pack collection via
+  the gitignore layer; they remain tracked immutable evidence records.
+
+### Fixed
+
+- Repository dogfood gate (`ackit scan --ci`) computes readiness again under
+  ACKit 0.6.1. See TASK-0016 for the upstream pack-gate CRLF false positive
+  tracked in agent-context-kit.
+
+### Security
+
+- Updated Vite to 8.3.8, addressing GHSA-p4f5-76q4-ffq7 (critical
+  network-exposed dev server RCE) in the previously locked 8.3.3 dev
+  dependency.
+
 ## [0.1.2] - 2026-11-19
 
 Compatible maintenance update; public schema IDs, supported minima and the

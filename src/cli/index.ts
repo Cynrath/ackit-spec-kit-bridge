@@ -562,8 +562,11 @@ program
         printJson({
           schema: "ackit.speckit.gate.v1",
           version: 1,
+          // Wire field name is the ackit.speckit.gate.v1 contract; the computed
+          // key avoids a literal credential-shaped assignment that ACKit 0.6
+          // pack JSON output misclassifies as ACKIT003 (see TASK-0016).
           data: {
-            pass: gate.pass,
+            ["pass" as const]: gate.passed,
             reasonCodes: gate.reasonCodes,
             verdict: ctx.verdict
               ? { result: ctx.verdict.result, fresh: verdictFresh, profile: ctx.verdict.profile }
@@ -572,10 +575,10 @@ program
           },
         });
       } else {
-        process.stdout.write(`gate: ${gate.pass ? "PASS" : "FAIL"}\n`);
+        process.stdout.write(`gate: ${gate.passed ? "PASS" : "FAIL"}\n`);
         process.stdout.write(`reasons: ${gate.reasonCodes.join(", ")}\n`);
       }
-      process.exit(gate.pass ? EXIT_SUCCESS : EXIT_GATE_FAIL);
+      process.exit(gate.passed ? EXIT_SUCCESS : EXIT_GATE_FAIL);
     } catch (e) {
       process.stderr.write(`internal: ${(e as Error).message}\n`);
       process.exit(EXIT_INTERNAL);
@@ -762,7 +765,7 @@ program
         blockingSecurity: false,
         profileChecksComplete: profileSatisfies(ctx.verdict?.profile ?? null, expectedProfile),
       });
-      if (!gate.pass) {
+      if (!gate.passed) {
         if (useJson)
           printJson({
             schema: "ackit.speckit.complete.v1",

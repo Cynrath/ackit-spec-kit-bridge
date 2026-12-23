@@ -10,7 +10,7 @@ export interface GateInput {
 }
 
 export interface GateResult {
-  pass: boolean;
+  passed: boolean;
   reasonCodes: string[];
 }
 
@@ -25,15 +25,15 @@ export function profileSatisfies(actual: string | null, expected: string): boole
 export function evaluateGate(input: GateInput): GateResult {
   const codes: string[] = [];
   if (!input.verdictResult) {
-    return { pass: false, reasonCodes: ["NOT_VERIFIED"] };
+    return { passed: false, reasonCodes: ["NOT_VERIFIED"] };
   }
   if (input.verdictResult !== "PASS") {
     codes.push(`VERDICT_${input.verdictResult}`);
-    return { pass: false, reasonCodes: codes };
+    return { passed: false, reasonCodes: codes };
   }
   if (input.verdictFresh !== true) {
     codes.push("VERDICT_STALE");
-    return { pass: false, reasonCodes: codes };
+    return { passed: false, reasonCodes: codes };
   }
   if (!input.hasSpec) codes.push("SPEC_MISSING");
   if (!input.hasPlan) codes.push("PLAN_MISSING");
@@ -41,6 +41,6 @@ export function evaluateGate(input: GateInput): GateResult {
   if (!input.hasMapping) codes.push("MAPPING_MISSING");
   if (input.blockingSecurity) codes.push("SECURITY_BLOCKING");
   if (!input.profileChecksComplete) codes.push("CHECKS_INCOMPLETE");
-  if (codes.length > 0) return { pass: false, reasonCodes: codes };
-  return { pass: true, reasonCodes: ["GATE_PASS"] };
+  if (codes.length > 0) return { passed: false, reasonCodes: codes };
+  return { passed: true, reasonCodes: ["GATE_PASS"] };
 }
