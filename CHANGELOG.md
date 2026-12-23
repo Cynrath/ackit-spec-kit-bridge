@@ -30,6 +30,12 @@ state-bound lifecycle/completion gates remain unchanged.
   ACKit 0.6.1. See TASK-0016 for the upstream pack-gate CRLF false positive
   tracked in agent-context-kit.
 
+### Security
+
+- Updated Vite to 8.3.8, addressing GHSA-p4f5-76q4-ffq7 (critical
+  network-exposed dev server RCE) in the previously locked 8.3.3 dev
+  dependency.
+
 ## [0.1.2] - 2026-11-19
 
 Compatible maintenance update; public schema IDs, supported minima and the
