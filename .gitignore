@@ -21,3 +21,8 @@ Thumbs.db
 .ackit-spec-kit/handoffs/
 .ackit-spec-kit/verdicts/
 .ackit-spec-kit/bundles/
+# Immutable release-demo transcripts: tracked evidence records, not context
+# sources. Excluding them here keeps ACKit scan/pack collection (gitignore
+# layer) out of CRLF PowerShell transcripts (TASK-0016; upstream pack-gate
+# CRLF false positive tracked in agent-context-kit).
+docs/evidence/

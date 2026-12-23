@@ -1,6 +1,6 @@
 {
   "name": "@cynrath/ackit-spec-kit-bridge",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "description": "Community integration for ACKit and GitHub Spec Kit. Bridges Spec Kit intent artifacts into ACKit tasks, evidence, verification gates, and handoffs.",
   "keywords": [
     "ackit",

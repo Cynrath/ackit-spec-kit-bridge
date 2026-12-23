@@ -76,7 +76,7 @@ describe("published release contracts", () => {
         : "bash";
     const stubs = String.raw`
 npm() {
-  if [ "$MOCK_REGISTRY" = exists ]; then printf '0.1.2\n'; return 0; fi
+  if [ "$MOCK_REGISTRY" = exists ]; then printf '0.1.3\n'; return 0; fi
   if [ "$MOCK_REGISTRY" = absent ]; then printf 'npm error E404\n' >&2;
   else printf 'npm error E503 registry unavailable\n' >&2; fi
   return 1
@@ -97,8 +97,8 @@ sleep() { :; }
         windowsHide: true,
         env: {
           ...process.env,
-          RELEASE_VERSION: "0.1.2",
-          RELEASE_TAG: "v0.1.2",
+          RELEASE_VERSION: "0.1.3",
+          RELEASE_TAG: "v0.1.3",
           GITHUB_ENV: "github-env",
           MOCK_REGISTRY: fixture.registry,
           MOCK_RELEASE: fixture.release,

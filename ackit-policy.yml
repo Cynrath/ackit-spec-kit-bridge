@@ -9,9 +9,10 @@ suppressions:
     pathGlobs: ["tests/security/**", "tests/unit/**"]
     reason: "synthetic private-key/redaction fixtures used by security tests"
     expiresAt: 2027-10-02
-  # Gate domain language: `pass` (gate PASS/FAIL) trips credential-assignment
-  # heuristics but carries no secret value.
-  - ruleId: ACKIT003
-    pathGlobs: ["src/verification/gate.ts", "src/cli/index.ts"]
-    reason: "gate pass/fail domain language, not credentials"
+  # ACKIT 0.6 entropy heuristic (advisory confidence) flags pnpm lockfile
+  # sha512 integrity hashes and a long release URL in an archived task record;
+  # both are public digests/URLs, not credentials (TASK-0016).
+  - ruleId: ACKIT005
+    pathGlobs: ["pnpm-lock.yaml", "docs/tasks/archive/TASK-0001-bridge-v0-1-0-release.md"]
+    reason: "public integrity hashes and release URLs, not credentials"
     expiresAt: 2027-10-02
